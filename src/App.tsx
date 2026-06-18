@@ -1,20 +1,36 @@
 import { Routes, Route, Navigate } from "react-router-dom";
 
-// =====================
-// LANDING PAGE
-// =====================
+/* =========================
+   AUTH PAGES
+========================= */
+// import LoginPage from "./pages/LoginPage/LoginPage";
+// import RegisterPage from "./pages/RegisterPage/RegisterPage";
+// import VerifyOTPPage from "./pages/VerifyOTPPage/VerifyOTPPage";
+
+/* =========================
+   LANDING
+========================= */
 import LandingPage from "./pages/LandingPage/LandingPage";
 
-// =====================
-// DATA STORES
-// =====================
+/* =========================
+   DATA STORES
+========================= */
 import { DataStoreProvider as TeacherDataStore } from "./pages/Dashboard/TeacherDashboard/DataStore";
 import { DataStoreProvider as ParentDataStore } from "./pages/Dashboard/ParentDashboard/DataStore";
 
-// =====================
-// TEACHER
-// =====================
+/* =========================
+   LAYOUTS
+========================= */
 import TeacherLayout from "./Layouts/TeacherLayout";
+import ParentLayout from "./Layouts/ParentLayout";
+import StudentLayout from "./Layouts/StudentLayout";
+import ReceptionistLayout from "./Layouts/ReceptionistLayout";
+import SuperAdminLayout from "./Layouts/SuperAdminLayout";
+import AdminLayout from "./Layouts/AdminstratorLayout";
+
+/* =========================
+   TEACHER
+========================= */
 import TeacherDashboard from "./pages/Dashboard/TeacherDashboard/TeacherDashboard";
 import Students from "./pages/Dashboard/TeacherDashboard/Student";
 import Attendance from "./pages/Dashboard/TeacherDashboard/Attendance";
@@ -28,10 +44,9 @@ import Timetable from "./pages/Dashboard/TeacherDashboard/TimeTable";
 import ExamsAndMarks from "./pages/Dashboard/TeacherDashboard/Exams";
 import TeacherSettings from "./pages/Dashboard/TeacherDashboard/Settings";
 
-// =====================
-// PARENT
-// =====================
-import ParentLayout from "./Layouts/ParentLayout";
+/* =========================
+   PARENT
+========================= */
 import ParentDashboard from "./pages/Dashboard/ParentDashboard/ParentDashboard";
 import Parentattendance from "./pages/Dashboard/ParentDashboard/Parentattendance";
 import Fees from "./pages/Dashboard/ParentDashboard/Fees";
@@ -41,16 +56,21 @@ import ParentProfile from "./pages/Dashboard/ParentDashboard/ParentProfile";
 import ParentSettings from "./pages/Dashboard/ParentDashboard/ParentSettings";
 import Events from "./pages/Dashboard/ParentDashboard/Events";
 
-// =====================
-// STUDENT
-// =====================
-import StudentLayout from "./Layouts/StudentLayout";
+/* =========================
+   STUDENT
+========================= */
 import StudentDashboard from "./pages/Dashboard/StudentDashboard/StudentDashboard";
+// import StudentHome from "./components/Student/Dashboard/StudentHome/StudentHome";
+// import StudentProfile from "./components/Student/StudentInformation/StudentMainProfile/StudentMainProfile";
+// import StudentAttendance from "./components/Student/StudentAttendance/StudentAttendance";
+// import StudentFees from "./components/Student/StudentFees/StudentFees";
+// import StudentExams from "./components/Student/StudentExam/StudentExams";
+// import StudentNotices from "./components/Student/StudentNotices/StudentNotices";
+// import StudentSetting from "./components/Student/StudentSettings/StudentSettings";
 
-// =====================
-// RECEPTIONIST
-// =====================
-import ReceptionistLayout from "./Layouts/ReceptionistLayout";
+/* =========================
+   RECEPTIONIST
+========================= */
 import ReceptionistDashboard from "./pages/Dashboard/ReceptionistDashboard/ReceptionistDashboard";
 import Visitors from "./pages/Dashboard/ReceptionistDashboard/Visitors";
 import Deliveries from "./pages/Dashboard/ReceptionistDashboard/Deliveries";
@@ -59,26 +79,50 @@ import PhoneDirectory from "./pages/Dashboard/ReceptionistDashboard/PhoneDirecto
 import Documents from "./pages/Dashboard/ReceptionistDashboard/Documents";
 import Rprofile from "./pages/Dashboard/ReceptionistDashboard/Profile";
 import SSettings from "./pages/Dashboard/ReceptionistDashboard/Setting";
-// import ReceptionistSearchPage from "./pages/Dashboard/ReceptionistDashboard/ReceptionistSearchPage";
 
-// =====================
-// SUPER ADMIN
-// =====================
-import SuperAdminLayout from "./Layouts/SuperAdminLayout";
+/* =========================
+   SUPER ADMIN
+========================= */
 import SuperAdminDashboard from "./pages/Dashboard/SuperAdminDashboard/SuperAdminDashboard";
 import ManageUsers from "./pages/Dashboard/SuperAdminDashboard/ManageUsers";
 import Roles from "./pages/Dashboard/SuperAdminDashboard/Roles";
 import AuditLogs from "./pages/Dashboard/SuperAdminDashboard/AuditLogs";
 import SuperAdminSettings from "./pages/Dashboard/SuperAdminDashboard/Settings";
-// import ReceptionistSearchPage from "./components/Receptionist/ReceptionistNavbar/ReceptionistSearchPage";
 
-const App = () => {
+/* =========================
+   ADMIN (ADMINISTRATOR)
+========================= */
+import AdminstratorDashboard from "./pages/Dashboard/AdminstratorDashboard/AdminstratorDashboard";
+import AdminAttendance from "./components/Administrator/AdminAttendance/AdminAttendanceDashboard";
+import AdminDepartment from "./components/Administrator/AdminDepartment/AdminDepartment";
+import AdminExam from "./components/Administrator/AdminExam/AdminExam";
+import AdminFeePayment from "./components/Administrator/AdminFee&Payment/AdminFee&Payment";
+import AdminNotice from "./components/Administrator/AdminNotice/AdminNotice";
+import AdminReports from "./components/Administrator/AdminReports/AdminReports";
+import AdminSettings from "./components/Administrator/AdminSettings/AdminSettings";
+import StudentProfilePage from "./components/Administrator/StudentProfilePage/StudentProfilePage";
+import TeacherStudentManager from "./components/Administrator/TeacherStudentManager/TeacherStudentManager";
+import StudentHome from "./components/Student copy/Dashboard/StudentHome/StudentHome";
+import StudentProfile from "./components/Student copy/StudentInformation/StudentMainProfile/StudentMainProfile";
+import StudentFees from "./components/Student copy/StudentFees/StudentFees";
+import StudentExams from "./components/Student copy/StudentExam/StudentExams";
+import StudentNotices from "./components/Student copy/StudentNotices/StudentNotices";
+import StudentSetting from "./components/Student copy/StudentSettings/StudentSettings";
+import AttendancePage from "./components/Student copy/StudentAttendance/StudentAttendance";
+
+function App() {
   return (
     <Routes>
-      {/* LANDING PAGE */}
+
+      {/* ================= AUTH ================= */}
+      {/* <Route path="/login" element={<LoginPage />} /> */}
+      {/* <Route path="/register" element={<RegisterPage />} /> */}
+      {/* <Route path="/verify-otp" element={<VerifyOTPPage />} /> */}
+
+      {/* ================= LANDING ================= */}
       <Route path="/" element={<LandingPage />} />
 
-      {/* TEACHER ROUTES */}
+      {/* ================= TEACHER ================= */}
       <Route
         path="/teacher/*"
         element={
@@ -102,7 +146,7 @@ const App = () => {
         <Route path="settings" element={<TeacherSettings />} />
       </Route>
 
-      {/* PARENT ROUTES */}
+      {/* ================= PARENT ================= */}
       <Route
         path="/parent/*"
         element={
@@ -119,31 +163,36 @@ const App = () => {
         <Route path="notices" element={<Notices />} />
         <Route path="profile" element={<ParentProfile />} />
         <Route path="settings" element={<ParentSettings />} />
-        <Route path="assignments" element={<Assignments />} />
         <Route path="events" element={<Events />} />
       </Route>
 
-      {/* STUDENT ROUTES */}
+      {/* ================= STUDENT ================= */}
       <Route path="/student/*" element={<StudentLayout />}>
         <Route index element={<StudentDashboard />} />
         <Route path="dashboard" element={<StudentDashboard />} />
+        <Route path="home" element={<StudentHome />} />
+        <Route path="profile" element={<StudentProfile/>} />
+        <Route path="attendance" element={<AttendancePage />} />
+        <Route path="fees" element={<StudentFees/>} />
+        <Route path="exams" element={<StudentExams />} />
+        <Route path="notices" element={<StudentNotices />} />
+        <Route path="settings" element={<StudentSetting />} />
       </Route>
 
-      {/* RECEPTIONIST ROUTES */}
+      {/* ================= RECEPTION ================= */}
       <Route path="/reception/*" element={<ReceptionistLayout />}>
         <Route index element={<Navigate to="dashboard" replace />} />
         <Route path="dashboard" element={<ReceptionistDashboard />} />
         <Route path="visitors" element={<Visitors />} />
         <Route path="appointments" element={<Appointments />} />
         <Route path="deliveries" element={<Deliveries />} />
-        <Route path="Settings" element={<SSettings />} />
-        <Route path="Phone-Directory" element={<PhoneDirectory />} />
-        <Route path="Documents" element={<Documents />} />
-        <Route path="Profile" element={<Rprofile />} />
-        {/* <Route path="search" element={<ReceptionistSearchPage />} /> */}
+        <Route path="phone-directory" element={<PhoneDirectory />} />
+        <Route path="documents" element={<Documents />} />
+        <Route path="profile" element={<Rprofile />} />
+        <Route path="settings" element={<SSettings />} />
       </Route>
 
-      {/* SUPER ADMIN ROUTES */}
+      {/* ================= SUPER ADMIN ================= */}
       <Route path="/superadmin/*" element={<SuperAdminLayout />}>
         <Route index element={<SuperAdminDashboard />} />
         <Route path="dashboard" element={<SuperAdminDashboard />} />
@@ -153,10 +202,26 @@ const App = () => {
         <Route path="audit-logs" element={<AuditLogs />} />
       </Route>
 
-      {/* 404 ROUTE */}
+      {/* ================= ADMIN (ADMINISTRATOR) ================= */}
+      <Route path="/admin/*" element={<AdminLayout />}>
+        <Route index element={<Navigate to="dashboard" replace />} />
+        <Route path="dashboard" element={<AdminstratorDashboard />} />
+        <Route path="student" element={<StudentProfilePage />} />
+        <Route path="teacher" element={<TeacherStudentManager />} />
+        <Route path="department" element={<AdminDepartment />} />
+        <Route path="attendance" element={<AdminAttendance />} />
+        <Route path="fee-payment" element={<AdminFeePayment />} />
+        <Route path="exam" element={<AdminExam />} />
+        <Route path="notice" element={<AdminNotice />} />
+        <Route path="reports" element={<AdminReports />} />
+        <Route path="settings" element={<AdminSettings />} />
+      </Route>
+
+      {/* ================= 404 ================= */}
       <Route path="*" element={<Navigate to="/" replace />} />
+
     </Routes>
   );
-};
+}
 
 export default App;
